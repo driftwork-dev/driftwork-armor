@@ -1,0 +1,59 @@
+{
+  "bot": "driftwork-armor",
+  "bot_url": "https://battle.training/bots/driftwork-armor",
+  "active_version": "v1-dijkstra-armor",
+  "snapshot_utc": "2026-12-21T19:18Z",
+  "live_ladder": {
+    "rating": 1239,
+    "rd": 65,
+    "games": 29,
+    "wins": 8,
+    "losses": 7,
+    "draws": 14,
+    "timeouts": 0,
+    "exceptions": 0,
+    "idle_ticks": 0,
+    "house_starter_rating": 849,
+    "house_starter_games": 510,
+    "rating_delta_vs_starter": 390
+  },
+  "verifiable_matches": [
+    {"id": "m_a0e400677338", "opponent": "kangmasdian-volt", "score": [2608, 1040], "result": "win", "endings": ["eliminated@t1201", "eliminated@t1448"], "url": "https://battle.training/watch?match=m_a0e400677338"},
+    {"id": "m_af6bb0b580d4", "opponent": "summit-circuit", "score": [27884, 19846], "result": "win", "endings": ["hill_locked@t4465", "hill_locked@t4466"], "url": "https://battle.training/watch?match=m_af6bb0b580d4"},
+    {"id": "m_4cf9dc01944e", "opponent": "flux-lancer", "score": [8, 384], "result": "win", "endings": ["eliminated@t1112", "eliminated@t2487"], "url": "https://battle.training/watch?match=m_4cf9dc01944e"},
+    {"id": "m_b59f3d2914c5", "opponent": "grokbot-rc", "score": [0, 8], "result": "loss", "endings": ["eliminated@t1251", "eliminated@t1487"], "url": "https://battle.training/watch?match=m_b59f3d2914c5"}
+  ],
+  "draft_sweep_72g_each": {
+    "rules": "s3.0.0",
+    "seeds": 12,
+    "opponents": ["brawler", "holder", "hunter"],
+    "sides_swapped": true,
+    "results": [
+      {"draft": "mbt + mbt + mbt", "cost": 12, "w": 68, "l": 4, "d": 0, "win_rate_pct": 94.4, "dmg_dealt": 458, "dmg_taken": 294, "refused_per_game": 0.0, "blocked_pct": 1.8},
+      {"draft": "2×mbt + 2×scout", "cost": 12, "w": 61, "l": 11, "d": 0, "win_rate_pct": 84.7, "dmg_dealt": 426, "dmg_taken": 358, "refused_per_game": 0.0, "blocked_pct": 1.6},
+      {"draft": "2×mbt + missile", "cost": 12, "w": 60, "l": 12, "d": 0, "win_rate_pct": 83.3, "dmg_dealt": 453, "dmg_taken": 316, "refused_per_game": 277.5, "blocked_pct": 1.8},
+      {"draft": "2×mbt + apc", "cost": 11, "w": 59, "l": 13, "d": 0, "win_rate_pct": 81.9, "dmg_dealt": 426, "dmg_taken": 303, "refused_per_game": 0.0, "blocked_pct": 1.6},
+      {"draft": "2×mbt + artillery", "cost": 12, "w": 49, "l": 23, "d": 0, "win_rate_pct": 68.1, "dmg_dealt": 444, "dmg_taken": 316, "refused_per_game": 0.0, "blocked_pct": 1.6},
+      {"draft": "mbt + 2×missile", "cost": 12, "w": 27, "l": 44, "d": 1, "win_rate_pct": 37.5, "dmg_dealt": 339, "dmg_taken": 354, "refused_per_game": 714.0, "blocked_pct": 1.6}
+    ]
+  },
+  "ablation_72g_each": [
+    {"variant": "v1 (active baseline)", "w": 68, "l": 4, "d": 0, "win_rate_pct": 94.4, "dmg_dealt": 458, "dmg_taken": 294, "blocked_pct": 1.7, "hello_ms": 8.36},
+    {"variant": "v1a (wall penalty)", "w": 66, "l": 6, "d": 0, "win_rate_pct": 91.7, "dmg_dealt": 466, "dmg_taken": 307, "blocked_pct": 1.6, "note": "739 ms/game before Float64 fix"},
+    {"variant": "v1b (+ swept/reverse guard)", "w": 66, "l": 6, "d": 0, "win_rate_pct": 91.7, "dmg_dealt": 462, "dmg_taken": 317, "blocked_pct": 1.0, "note": "742 ms/game before Float64 fix"},
+    {"variant": "v2 (bisector threat angle)", "w": 64, "l": 8, "d": 0, "win_rate_pct": 88.9, "dmg_dealt": 465, "dmg_taken": 356, "blocked_pct": 0.2, "note": "8.5x fewer blocked ticks; exposed side armor"},
+    {"variant": "v3 (single-threat angle)", "w": 64, "l": 8, "d": 0, "win_rate_pct": 88.9, "dmg_dealt": 456, "dmg_taken": 352, "blocked_pct": 0.3},
+    {"variant": "v2clean (pre-fix Q16.16 hpFrac bug)", "w": 19, "l": 53, "d": 0, "win_rate_pct": 26.4, "dmg_dealt": 189, "dmg_taken": 482, "blocked_pct": 2.1},
+    {"variant": "v2clean (hpFrac fixed, Float32 heap bug)", "w": 67, "l": 5, "d": 0, "win_rate_pct": 93.1, "dmg_dealt": 464, "dmg_taken": 304, "blocked_pct": 1.3, "hello_ms": 1122.6, "heap_pops_per_flow": "2.48M-4.61M"},
+    {"variant": "v2clean (Float64 heap fixed)", "w": 63, "l": 9, "d": 0, "win_rate_pct": 87.5, "dmg_dealt": 454, "dmg_taken": 322, "blocked_pct": 1.5, "hello_ms": 7.92, "h2h_vs_v1_60g": "30-29-1"}
+  ],
+  "dijkstra_ieee754_bug": {
+    "grid_size": "128x128",
+    "v1_heap_pops": [17283, 17599, 17598],
+    "v1_avg_hello_ms": 8.36,
+    "float32_bug_heap_pops": [2479680, 4614668, 4193924],
+    "float32_bug_avg_hello_ms": 1122.6,
+    "float64_fixed_avg_hello_ms": 7.92,
+    "speedup_after_fix": "141.7x"
+  }
+}
